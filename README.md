@@ -25,9 +25,9 @@
 
 ---
 
-## 📸 Interface da Aplicação
+##  Interface da Aplicação
 
-### 📊 Dashboard Principal & Telemetria Afetiva
+###  Dashboard Principal & Telemetria Afetiva
 > Visualização completa da sessão analisada: estatísticas agregadas, linha do tempo interativa segundo a segundo com filtro temporal e gráficos de dispersão das 7 expressões universais.
 
 <p align="center">
@@ -36,34 +36,34 @@
 
 <br>
 
-### 🖥️ Módulos do Sistema
+###  Módulos do Sistema
 
-| 🔐 Autenticação Segura (JWT) | 📤 Upload & Processamento em Tempo Real |
+|  Autenticação Segura (JWT) | 📤 Upload & Processamento em Tempo Real |
 |:---:|:---:|
 | <img src="docs/screenshots/login.png" width="100%" alt="Login" /> | <img src="docs/screenshots/upload.png" width="100%" alt="Upload" /> |
 | *Acesso restrito por credenciais com hashing Bcrypt e proteção contra ataques de força bruta.* | *Área de upload com validação de extensão, trava de 200 MB e etapas dinâmicas de análise.* |
 
-| 📁 Histórico e Rastreabilidade de Sessões | 📈 Benchmark Real de Criptografia |
+|  Histórico e Rastreabilidade de Sessões | 📈 Benchmark Real de Criptografia |
 |:---:|:---:|
 | <img src="docs/screenshots/sessions.png" width="100%" alt="Sessões" /> | <img src="backend/grafico_real.png" width="100%" alt="Gráfico de Criptografia" /> |
 | *Listagem cronológica isolada por usuário autenticado com dados protegidos no SQL Server.* | *Tempo mediano de execução comprovado em 1.000 iterações (MCE: 0,22 ms \| Ciclo: 2,27 ms).* |
 
 ---
 
-## ✨ Destaques do Sistema
+##  Destaques do Sistema
 
-- 🛡️ **Conformidade Estrita com a LGPD (Art. 5º e 6º):** Mapeamento facial tratado como dado biométrico sensível; descarte sumário do arquivo de vídeo após decodificação temporária pelo OpenCV (*Princípio da Minimização de Dados*).
-- 🧠 **Pipeline Robusto de Visão Computacional:** Detecção facial com **YOLOv8-face**, alinhamento rotacional afim com **30% de margem contextual** e classificação temporal em 7 classes canônicas via **HSEmotion (EfficientNet-B2)**.
-- 💡 **Normalização Adaptativa de Iluminação (CLAHE):** Correção de luminosidade no espaço de cores LAB antes da rede neural, garantindo alta acurácia mesmo em webcams de baixa qualidade ou ambientes com iluminação desfavorável.
-- 🌊 **Filtro Anti-Flickering:** Suavização temporal por média móvel centrada (janela de 9 quadros), eliminando oscilações e ruídos rápidos causados por piscadas de olhos e movimentação da fala.
-- 🔐 **Segurança em Profundidade (*Defense in Depth*):**
+-  **Conformidade Estrita com a LGPD (Art. 5º e 6º):** Mapeamento facial tratado como dado biométrico sensível; descarte sumário do arquivo de vídeo após decodificação temporária pelo OpenCV (*Princípio da Minimização de Dados*).
+-  **Pipeline Robusto de Visão Computacional:** Detecção facial com **YOLOv8-face**, alinhamento rotacional afim com **30% de margem contextual** e classificação temporal em 7 classes canônicas via **HSEmotion (EfficientNet-B2)**.
+-  **Normalização Adaptativa de Iluminação (CLAHE):** Correção de luminosidade no espaço de cores LAB antes da rede neural, garantindo alta acurácia mesmo em webcams de baixa qualidade ou ambientes com iluminação desfavorável.
+-  **Filtro Anti-Flickering:** Suavização temporal por média móvel centrada (janela de 9 quadros), eliminando oscilações e ruídos rápidos causados por piscadas de olhos e movimentação da fala.
+-  **Segurança em Profundidade (*Defense in Depth*):**
   - **1ª Camada (MCE Autoral):** Ofuscação semântica e equivalência bijetiva que desvincula os valores dos diagnósticos antes do salvamento.
   - **2ª Camada (AES-256-GCM):** Cifragem simétrica autenticada com vetor de inicialização (*nonce*) único de 12 bytes por sessão e tag AAD.
-- 🗄️ **Persistência Corporativa em Microsoft SQL Server:** Modelo híbrido garantindo transações relacionais **ACID** para controle de usuários e integridade, persistindo o payload cifrado em coluna otimizada via driver nativo ODBC.
+-  **Persistência Corporativa em Microsoft SQL Server:** Modelo híbrido garantindo transações relacionais **ACID** para controle de usuários e integridade, persistindo o payload cifrado em coluna otimizada via driver nativo ODBC.
 
 ---
 
-## 🏗️ Arquitetura do Sistema
+##  Arquitetura do Sistema
 
 O sistema é construído sobre uma arquitetura desacoplada em camadas limpas (*Clean Layered Architecture*):
 
@@ -93,7 +93,7 @@ TC/
 
 ---
 
-## 🔬 Pipeline de Visão Computacional
+##  Pipeline de Visão Computacional
 
 ```mermaid
 flowchart TD
@@ -115,7 +115,7 @@ flowchart TD
 
 ---
 
-## 🔒 Segurança e Criptografia em Duas Camadas
+##  Segurança e Criptografia em Duas Camadas
 
 Os dados de expressões faciais extraídos constituem dados biométricos sensíveis protegidos pela LGPD. O sistema aplica o princípio de **Defesa em Profundidade**:
 
@@ -140,7 +140,7 @@ flowchart LR
 
 ---
 
-## 🚀 Como Executar
+##  Como Executar
 
 ### Pré-requisitos
 - **Python 3.10 ou 3.11** (64 bits)
@@ -203,7 +203,7 @@ npm run dev
 
 ---
 
-## 🌐 Rotas da API
+##  Rotas da API
 
 | Método | Rota | Autenticação | Descrição |
 |:---:|---|:---:|---|
@@ -216,7 +216,7 @@ npm run dev
 
 ---
 
-## ⚙️ Variáveis de Ambiente
+##  Variáveis de Ambiente
 
 ### `backend/.env`
 | Variável | Descrição | Padrão |
@@ -238,7 +238,7 @@ npm run dev
 
 ---
 
-## 🎓 Finalidade Acadêmica
+##  Finalidade Acadêmica
 
 Trabalho de Conclusão de Curso (TCC) desenvolvido para o curso de **Bacharelado em Ciência da Computação**.  
 O projeto possui caráter estritamente acadêmico e de pesquisa nas áreas de **Engenharia de Software, Visão Computacional e Segurança da Informação**.
